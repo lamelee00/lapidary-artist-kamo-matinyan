@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Kamo Matinyan — Kamo's Lapidary</title>
+<style>
+:root{
+--bg:#ffffff;
+--text:#111;
+--accent:#222;
+--muted:#6b6b6b;
+--card:#ffffff;
+--shadow:0 8px 24px rgba(15,15,15,0.08);
+}
+*{box-sizing:border-box;}
+html,body{height:100%; margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif; background:var(--bg); color:var(--text); -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;}
+
+/* header fixed top */
+header{
+position:absolute;
+top:16px;
+left:50%;
+transform:translateX(-50%);
+width:100%;
+max-width:760px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:0 8px;
+z-index:50;
+}
+.header-left{
+font-weight:600;
+color:var(--accent);
+font-size:16px;
+}
+.dots{
+font-size:28px;
+cursor:pointer;
+background:transparent;
+border:none;
+color:var(--accent);
+user-select:none;
+display:flex;
+align-items:center;
+justify-content:center;
+width:40px;
+height:40px;
+border-radius:8px;
+transition:transform 0.2s ease;
+}
+.dots:hover{transform:scale(1.1);}
+
+/* menu popup with smooth animation */
+.menu-pop{
+position:absolute;
+right:0;
+top:48px;
+min-width:240px;
+background:var(--card);
+border-radius:10px;
+box-shadow:var(--shadow);
+padding:8px;
+opacity:0;
+transform:translateY(-10px);
+pointer-events:none;
+transition:opacity 0.25s ease, transform 0.25s ease;
+z-index:40;
+}
+.menu-pop.show{
+opacity:1;
+transform:translateY(0);
+pointer-events:auto;
+}
+.menu-pop .item{
+display:block;
+padding:10px 12px;
+text-decoration:none;
+color:var(--accent);
+font-weight:700;
+border-radius:8px;
+cursor:pointer;
+transition:background 0.2s ease;
+}
+.menu-pop .item.small{
+font-weight:600;
+color:var(--muted);
+font-size:14px;
+}
+.menu-pop .item:hover{background:rgba(0,0,0,0.04);}
+
+/* main content */
+body{
+display:flex;
+align-items:center;
+justify-content:center;
+min-height:100vh;
+padding:0 16px;
+}
+.wrapper{
+width:100%;
+max-width:760px;
+text-align:center;
+}
+.card{
+width:100%;
+background:var(--card);
+border-radius:12px;
+padding:28px;
+box-shadow:var(--shadow);
+transition:transform 0.3s ease;
+}
+h1{margin:0; font-size:44px; letter-spacing:0.2px;}
+p.lead{margin:12px 0 0 0; color:var(--muted);}
+
+/* sections */
+.section{
+margin-top:18px;
+max-height:0;
+overflow:hidden;
+opacity:0;
+transform:translateY(-10px);
+transition:max-height 0.35s ease, opacity 0.35s ease, transform 0.35s ease;
+text-align:left;
+}
+.section.show{
+max-height:500px;
+opacity:1;
+transform:translateY(0);
+}
+
+.contact-list{list-style:none; padding:0; margin:6px 0 0 0;}
+.contact-list li{margin:8px 0;}
+.contact-list li a{
+text-decoration:none;
+color:var(--accent);
+font-weight:700;
+transition:color 0.2s ease;
+}
+.contact-list li a:hover{color:#000;}
+
+@media (max-width:520px){
+h1{font-size:36px;}
+.menu-pop{right:8px; left:8px; top:56px;}
+}
+</style>
+</head>
+<body>
+<div class="wrapper">
+<header>
+<div class="header-left">Lapidary artist</div>
+<button id="dotsBtn" class="dots" aria-label="menu">☰</button>
+
+<div id="menuPop" class="menu-pop" role="menu" aria-hidden="true">
+<div class="item" data-action="show-about">About</div>
+<div class="item" data-action="show-services">Services</div>
+<div class="item" data-action="show-contact">Contact</div>
+<hr style="border:none;border-top:1px solid #eee;margin:8px 0;">
+<div style="padding:6px 6px 2px 6px;">
+<div style="font-weight:800;margin-bottom:6px;">Contact me</div>
+<a class="item small" href="mailto:kamo.matinyan@gmail.com">Email: kamo.matinyan@gmail.com</a>
+<a class="item small" href="tel:+61450516669">Phone: +61450516669</a>
+<a class="item small" href="https://instagram.com/sphenes_4u" target="_blank" rel="noopener noreferrer">Instagram: @sphenes_4u</a>
+<a class="item small" href="https://www.facebook.com/kamoslapidary" target="_blank" rel="noopener noreferrer">Facebook: Kamo's Lapidary</a>
+</div>
+</div>
+</header>
+
+<div class="card" id="mainCard">
+<h1 id="title">Kamo Matinyan</h1>
+<p class="lead" id="subtitle"></p>
+
+<div id="aboutSection" class="section" aria-hidden="true">
+<h2>About</h2>
+<p style="color:var(--muted);">
+Hello! My name is <strong>Kamo Matinyan</strong>, a lapidary artist.
+I specialise in gem cutting, faceting, polishing, and cabochon work,
+creating stones of the highest quality for all kinds of jewellery.
+I also evaluate the value of gemstones — please contact me for more information or to request an assessment.
+Thank you!
+</p>
+</div>
+
+<div id="servicesSection" class="section" aria-hidden="true">
+<h2>Services</h2>
+<ul style="color:var(--muted); margin-left:18px;">
+<li>Gem cutting and polishing</li>
+<li>Faceting and cabochon work</li>
+<li>Stone restoration and finishing</li>
+<li>Gemstone value assessment (pricing / appraisal)</li>
+</ul>
+</div>
+
+<div id="contactSection" class="section" aria-hidden="true">
+<h2>Contact</h2>
+<ul class="contact-list">
+<li>. <a href="mailto:kamo.matinyan@gmail.com">kamo.matinyan@gmail.com</a></li>
+<li>. <a href="tel:+61450516669">+61 450 516 669</a></li>
+<li>. <a href="https://instagram.com/sphenes_4u" target="_blank" rel="noopener noreferrer">@sphenes_4u</a></li>
+<li>. <a href="https://www.facebook.com/kamoslapidary" target="_blank" rel="noopener noreferrer">Kamo's Lapidary on Facebook</a></li>
+</ul>
+</div>
+</div>
+</div>
+
+<script>
+const dotsBtn = document.getElementById('dotsBtn');
+const menuPop = document.getElementById('menuPop');
+const aboutSection = document.getElementById('aboutSection');
+const servicesSection = document.getElementById('servicesSection');
+const contactSection = document.getElementById('contactSection');
+
+// Toggle menu
+dotsBtn.addEventListener('click', e=>{
+e.stopPropagation();
+menuPop.classList.toggle('show');
+menuPop.setAttribute('aria-hidden', menuPop.classList.contains('show') ? 'false':'true');
+});
+
+// Close menu
+document.addEventListener('click', e=>{
+if(!menuPop.contains(e.target) && e.target!==dotsBtn){
+menuPop.classList.remove('show');
+menuPop.setAttribute('aria-hidden','true');
+}
+});
+document.addEventListener('keydown', e=>{
+if(e.key==='Escape'){
+menuPop.classList.remove('show');
+menuPop.setAttribute('aria-hidden','true');
+}
+});
+
+// Show sections
+menuPop.addEventListener('click', e=>{
+const action = e.target.getAttribute('data-action');
+if(action==='show-about') showOnlySection('about');
+else if(action==='show-services') showOnlySection('services');
+else if(action==='show-contact') showOnlySection('contact');
+});
+
+function showOnlySection(name){
+[aboutSection, servicesSection, contactSection].forEach(sec=>{
+sec.classList.remove('show'); sec.setAttribute('aria-hidden','true');
+});
+menuPop.classList.remove('show'); menuPop.setAttribute('aria-hidden','true');
+
+if(name==='about') aboutSection.classList.add('show'), aboutSection.setAttribute('aria-hidden','false');
+else if(name==='services') servicesSection.classList.add('show'), servicesSection.setAttribute('aria-hidden','false');
+else if(name==='contact') contactSection.classList.add('show'), contactSection.setAttribute('aria-hidden','false');
+
+document.getElementById('title').scrollIntoView({behavior:'smooth', block:'center'});
+}
+</script>
+</body>
+</html>
